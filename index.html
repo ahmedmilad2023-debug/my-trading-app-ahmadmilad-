@@ -1,1178 +1,191 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<title>Adaptive Futures PRO v4</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e11">
+<title>سيجنال برو | إشارات العملات الرقمية</title>
 <style>
-:root{
---bg:#080d18;--panel:#111a2b;--panel2:#19253a;
---line:#29374f;--text:#ecf3ff;--muted:#91a3bf;
---green:#00d49a;--red:#ff536b;--blue:#398cff;
---yellow:#ffc857
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-header{background:var(--panel);padding:18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:21px;font-weight:bold;color:var(--blue)}
-.small{font-size:12px;color:var(--muted);line-height:1.8}
-.container{max-width:1550px;margin:auto;padding:14px}
-.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
-label{font-size:12px;color:var(--muted)}
-input,select,button{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:white;padding:11px;margin-top:6px;font-size:13px}
-input{width:110px}
-button{cursor:pointer}
-button:hover{border-color:var(--blue)}
-.primary{background:var(--blue);border-color:var(--blue)}
-.success{background:#087e61;border-color:#087e61}
-.danger{background:#92283b;border-color:#92283b}
-.value{font-size:23px;font-weight:bold;margin-top:10px}
-.green{color:var(--green)}.red{color:var(--red)}
-.blue{color:var(--blue)}.yellow{color:var(--yellow)}
-h3{margin:0 0 15px;font-size:17px}
-.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:11px 0}
-.row:last-child{border:0}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{padding:11px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-.tablewrap{overflow-x:auto}
-.coins{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
-.coin{padding:11px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:12px}
-.coin:hover{border-color:var(--blue)}
-.chart{height:360px}
-canvas{width:100%;height:100%;display:block}
-.log{height:190px;overflow:auto;direction:ltr;text-align:left;background:#090f1c;padding:12px;border-radius:9px;font:12px monospace}
-.log div{padding:4px;border-bottom:1px solid #1c293c}
-.status{padding:10px;background:var(--panel2);border-radius:8px;font-size:12px}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;line-height:2}
-@media(max-width:950px){.coins{grid-template-columns:repeat(5,1fr)}}
-@media(max-width:700px){
-.grid{grid-template-columns:repeat(2,1fr)}
-.two{grid-template-columns:1fr}
-.coins{grid-template-columns:repeat(3,1fr)}
-.value{font-size:18px}
-.container{padding:8px}
-.panel,.card{padding:12px}
-.chart{height:290px}
-}
+:root{--bg:#0b0e11;--card:#161a1e;--card2:#1e2329;--line:#2b3139;--tx:#eaecef;--mut:#848e9c;--up:#0ecb81;--dn:#f6465d;--gold:#f0b90b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:70px;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:18px}.logo b{color:var(--gold)}
+.st{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dn)}.dot.on{background:var(--up)}
+main{padding:12px;max-width:760px;margin:auto}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:10px 0;font:inherit;font-size:12px}
+nav button.a{color:var(--gold)}nav button span{display:block;font-size:18px}
+.tab{display:none}.tab.a{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{padding:3px 10px;border-radius:6px;font-size:12px;font-weight:700}
+.buy{background:rgba(14,203,129,.15);color:var(--up)}.sell{background:rgba(246,70,93,.15);color:var(--dn)}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}.sm{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.grid div{background:var(--card2);border-radius:8px;padding:8px;text-align:center}
+.grid small{display:block;color:var(--mut);font-size:11px;margin-bottom:2px}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--card2);color:var(--mut)}
+input,select{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:10px;font:inherit;width:100%}
+.btn{background:var(--gold);color:#000;border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:700}
+.btn.g{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.stats .card{margin:0;text-align:center}.stats b{font-size:20px;display:block;margin-top:4px}
+.coin{display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid var(--line)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;line-height:1.9}
+.chips{display:flex;gap:6px;margin-bottom:10px;overflow:auto}
+.chips button{background:var(--card2);border:1px solid var(--line);color:var(--mut);border-radius:16px;padding:5px 14px;font:inherit;font-size:12px;white-space:nowrap}
+.chips button.a{color:#000;background:var(--gold);border-color:var(--gold)}
+.lbl{font-size:12px;color:var(--mut);margin:12px 0 4px;display:block}
 </style>
 </head>
 <body>
-
-<header>
-<div>
-<div class="logo">⚡ ADAPTIVE FUTURES PRO v4</div>
-<div class="small">40 Coins | Automated Paper Trading | Backtesting</div>
-</div>
-<div id="connection" class="status">جاري التهيئة...</div>
-</header>
-
-<div class="container">
-
-<div class="panel">
-<h3>🤖 محرك التداول التجريبي الآلي</h3>
-<div class="controls">
-<button class="success" onclick="startBot()">▶ تشغيل المحرك</button>
-<button class="danger" onclick="stopBot()">■ إيقاف المحرك</button>
-<button class="primary" onclick="scanMarket()">🔍 فحص السوق</button>
-<button onclick="resetAccount()">♻ تصفير الحساب</button>
-</div>
-<div class="row"><span>حالة التداول</span><strong id="botStatus" class="red">متوقف</strong></div>
-<div class="row"><span>آخر فحص</span><strong id="lastScan">--</strong></div>
-<div class="row"><span>العملات التي نجح فحصها</span><strong id="scanned">0 / 40</strong></div>
-</div>
-
-<div class="grid">
-<div class="card"><div class="small">الرصيد التجريبي</div><div class="value blue" id="balance">10,000 USDT</div></div>
-<div class="card"><div class="small">حقوق الحساب Equity</div><div class="value" id="equity">10,000 USDT</div></div>
-<div class="card"><div class="small">الصفقات المفتوحة</div><div class="value yellow" id="openCount">0</div></div>
-<div class="card"><div class="small">صافي الربح والخسارة</div><div class="value" id="pnl">0 USDT</div></div>
-</div>
-
-<div class="panel">
-<h3>⚙️ إعدادات الاستراتيجية وإدارة المخاطر</h3>
-<div class="controls">
-
-<label>الفريم الزمني
-<select id="tf">
-<option value="1m">1 دقيقة</option>
-<option value="3m">3 دقائق</option>
-<option value="5m">5 دقائق</option>
-<option value="15m" selected>15 دقيقة</option>
-<option value="30m">30 دقيقة</option>
-<option value="1h">ساعة</option>
-<option value="4h">4 ساعات</option>
-<option value="1d">يومي</option>
-</select>
-</label>
-
-<label>نمط التداول
-<select id="mode">
-<option value="Conservative">محافظ A</option>
-<option value="Balanced" selected>متوازن B</option>
-<option value="Aggressive">هجومي C</option>
-</select>
-</label>
-
-<label>المخاطرة %
-<input id="risk" type="number" value="1" min="0.1" max="5" step="0.1">
-</label>
-
-<label>الرافعة الافتراضية
-<select id="leverage">
-<option value="1">1x</option>
-<option value="2">2x</option>
-<option value="3">3x</option>
-<option value="5" selected>5x</option>
-<option value="10">10x</option>
-</select>
-</label>
-
-<label>أقصى صفقات
-<input id="maxPositions" type="number" value="3" min="1" max="10">
-</label>
-
-<label>وقف ATR
-<input id="stopATR" type="number" value="1.8" min="0.5" max="10" step="0.1">
-</label>
-
-<label>الهدف RR
-<input id="rr" type="number" value="2" min="0.5" max="10" step="0.1">
-</label>
-
-<label>حد الخسارة اليومية %
-<input id="dailyLoss" type="number" value="5" min="1" max="30" step="1">
-</label>
-
-<button class="primary" onclick="saveSettings()">💾 حفظ الإعدادات</button>
-</div>
-<p class="small">يُحسب حجم الصفقة من مسافة وقف الخسارة، مع تقييده بالهامش المتاح والرافعة الافتراضية. يوقف حد الخسارة اليومية فتح صفقات جديدة، ولا يغلق الصفقات القائمة.</p>
-</div>
-
-<div class="panel">
-<h3>🌍 مراقبة 40 عملة رقمية</h3>
-<div class="coins" id="coins"></div>
-</div>
-
-<div class="two">
-<div class="panel">
-<h3>📊 الشارت والمؤشرات التكيفية</h3>
-<div class="controls">
-<select id="chartSymbol"></select>
-<button onclick="loadChart()">تحديث الشارت</button>
-</div>
-<div class="chart"><canvas id="chart"></canvas></div>
-<div class="row"><span>السعر</span><strong id="chartPrice">--</strong></div>
-<div class="row"><span>KAMA</span><strong id="chartKama">--</strong></div>
-<div class="row"><span>VIDYA</span><strong id="chartVidya">--</strong></div>
-<div class="row"><span>Efficiency Ratio</span><strong id="chartER">--</strong></div>
-<div class="row"><span>الاتجاه</span><strong id="chartTrend">--</strong></div>
-</div>
-
-<div class="panel">
-<h3>🎯 فرص التداول المكتشفة</h3>
-<div class="tablewrap">
-<table>
-<thead><tr><th>العملة</th><th>النوع</th><th>القوة</th><th>الدخول</th><th>TP</th><th>SL</th></tr></thead>
-<tbody id="opportunities"><tr><td colspan="6">بانتظار الفحص</td></tr></tbody>
-</table>
-</div>
-</div>
-</div>
-
-<div class="panel">
-<h3>🟢 الصفقات التجريبية المفتوحة</h3>
-<div class="tablewrap">
-<table>
-<thead><tr><th>العملة</th><th>النوع</th><th>الدخول</th><th>الحالي</th><th>TP</th><th>SL</th><th>الحجم</th><th>النتيجة</th><th>إجراء</th></tr></thead>
-<tbody id="openTrades"><tr><td colspan="9">لا توجد صفقات</td></tr></tbody>
-</table>
-</div>
-</div>
-
-<div class="panel">
-<h3>📜 سجل التداول التجريبي</h3>
-<div class="grid">
-<div class="card"><div class="small">الصفقات المغلقة</div><div class="value" id="closedCount">0</div></div>
-<div class="card"><div class="small">نسبة النجاح</div><div class="value green" id="liveWin">0%</div></div>
-<div class="card"><div class="small">أكبر تراجع مسجل</div><div class="value red" id="liveDD">0%</div></div>
-<div class="card"><div class="small">الرسوم التقديرية</div><div class="value" id="fees">0</div></div>
-</div>
-<div class="tablewrap">
-<table>
-<thead><tr><th>التاريخ</th><th>العملة</th><th>النوع</th><th>الدخول</th><th>الخروج</th><th>السبب</th><th>الربح/الخسارة</th></tr></thead>
-<tbody id="closedTrades"><tr><td colspan="7">لا يوجد سجل</td></tr></tbody>
-</table>
-</div>
-</div>
-
-<div class="panel">
-<h3>🧪 محرك الاختبار التاريخي Backtesting</h3>
-<div class="controls">
-
-<label>العملة
-<select id="backtestSymbol"></select>
-</label>
-
-<label>عدد الشموع
-<select id="backtestBars">
-<option value="300">300 شمعة</option>
-<option value="500">500 شمعة</option>
-<option value="1000" selected>1000 شمعة</option>
-</select>
-</label>
-
-<label>الرصيد الابتدائي
-<input id="backtestBalance" type="number" value="10000" min="100">
-</label>
-
-<button class="primary" onclick="runBacktest()">▶ بدء الاختبار التاريخي</button>
-</div>
-
-<p class="small" id="backtestStatus">اختر العملة والفريم، ثم ابدأ الاختبار.</p>
-
-<div class="grid">
-<div class="card"><div class="small">عدد الصفقات</div><div class="value" id="btTrades">0</div></div>
-<div class="card"><div class="small">نسبة النجاح</div><div class="value green" id="btWin">0%</div></div>
-<div class="card"><div class="small">صافي الربح</div><div class="value" id="btProfit">0</div></div>
-<div class="card"><div class="small">Profit Factor</div><div class="value" id="btPF">0</div></div>
-<div class="card"><div class="small">أكبر تراجع</div><div class="value red" id="btDD">0%</div></div>
-<div class="card"><div class="small">الرصيد النهائي</div><div class="value blue" id="btBalance">--</div></div>
-<div class="card"><div class="small">متوسط نتيجة الصفقة</div><div class="value" id="btAverage">--</div></div>
-<div class="card"><div class="small">عدد الصفقات الرابحة</div><div class="value green" id="btWins">0</div></div>
-</div>
-
-<div class="tablewrap">
-<table>
-<thead><tr><th>التاريخ</th><th>النوع</th><th>الدخول</th><th>TP</th><th>SL</th><th>الخروج</th><th>السبب</th><th>النتيجة</th></tr></thead>
-<tbody id="backtestHistory"><tr><td colspan="8">لم يبدأ الاختبار</td></tr></tbody>
-</table>
-</div>
-</div>
-
-<div class="panel">
-<h3>🖥️ سجل نشاط المحرك</h3>
-<div class="log" id="log"></div>
-</div>
-
-</div>
-
-<footer>
-ADAPTIVE FUTURES PRO v4 — PAPER TRADING ONLY<br>
-تطبيق للتجربة والاختبار، ولا ينفذ أي صفقة بأموال حقيقية.<br>
-نتائج الاختبارات ليست ضماناً للأداء المستقبلي.
-</footer>
-
+<header><div class="logo">سيجنال <b>برو</b></div><div class="st"><i class="dot" id="dot"></i><span id="conn">جاري الاتصال…</span></div></header>
+<main>
+<section class="tab a" id="t-sig">
+  <div class="chips" id="sf"><button class="a" data-f="all">الكل</button><button data-f="open">مفتوحة</button><button data-f="win">رابحة</button><button data-f="loss">خاسرة</button></div>
+  <div id="eng"></div>
+  <div id="sigs"></div>
+</section>
+<section class="tab" id="t-mkt">
+  <input id="q" placeholder="ابحث عن عملة… (BTC)">
+  <div class="card" style="margin-top:10px;padding:4px 10px" id="mkt"></div>
+</section>
+<section class="tab" id="t-pap">
+  <div class="stats" id="pst"></div>
+  <div class="mut sm" style="margin:6px 0">التداول الآلي التجريبي لاختبار الاستراتيجية فقط — لا أموال حقيقية.</div>
+  <div id="pos"></div>
+</section>
+<section class="tab" id="t-set">
+  <div class="card">
+    <b>الإشعارات</b><p class="mut sm" style="margin:6px 0 10px">تنبيه فوري في المتصفح عند ظهور صفقة جديدة.</p>
+    <button class="btn" id="notif">تفعيل الإشعارات</button>
+  </div>
+  <div class="card">
+    <b>التداول التجريبي</b>
+    <label class="lbl">رأس المال الابتدائي ($)</label><input id="cap" type="number" value="10000">
+    <label class="lbl">المخاطرة لكل صفقة (% من الرصيد، 0.25 – 0.5)</label><input id="risk" type="number" step="0.05" value="0.5">
+    <label class="lbl">فتح الصفقات تلقائياً من الإشارات</label>
+    <select id="auto"><option value="1">مفعّل</option><option value="0">متوقف</option></select>
+    <div class="row" style="margin-top:14px"><button class="btn" id="save">حفظ</button><button class="btn g" id="reset">تصفير الحساب والإشارات</button></div>
+  </div>
+  <div class="card">
+    <b>محرك الاستراتيجية</b>
+    <p class="mut sm" style="margin:6px 0 0">المحرك يعمل على BTC وETH: مناطق GEX من خيارات Deribit وتدفق الأوامر من Binance Futures. حد الخسارة اليومية 2%، وأقل نقاط للإشارة 75.</p>
+  </div>
+  <p class="mut sm" style="text-align:center;margin-top:14px">الإشارات لأغراض معلوماتية وليست نصيحة مالية. التداول ينطوي على مخاطر.</p>
+</section>
+</main>
+<nav id="nav">
+  <button class="a" data-t="sig"><span>📡</span>الإشارات</button>
+  <button data-t="mkt"><span>📊</span>السوق</button>
+  <button data-t="pap"><span>🤖</span>تجريبي</button>
+  <button data-t="set"><span>⚙️</span>الإعدادات</button>
+</nav>
 <script>
-"use strict";
+const COINS="BTC ETH BNB SOL XRP ADA DOGE TRX AVAX LINK DOT POL SHIB LTC BCH ATOM UNI XLM ETC FIL APT NEAR ARB OP INJ HBAR VET ICP AAVE ALGO SAND MANA AXS GRT EGLD THETA FLOW CHZ CRV LDO SNX RUNE KAVA ZEC DASH EOS XTZ NEO IOTA ENJ 1INCH COMP SUI SEI TIA PEPE WLD RENDER FET TAO".split(" ");
+const SYMS=new Set(COINS.map(c=>c+"USDT"));
+const $=s=>document.querySelector(s);
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let prices={},chg={},signals=ld("sg",[]),cfg=ld("cfg",{cap:10000,alloc:10,auto:1}),acct=ld("ac",{bal:cfg.cap,trades:[]}),filt="all";
 
-const $=id=>document.getElementById(id);
+const fmt=p=>p==null?"—":p>=1000?p.toLocaleString("en",{maximumFractionDigits:2}):p>=1?p.toFixed(3):p>=.01?p.toFixed(5):p.toPrecision(4);
+const when=t=>new Date(t).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"});
 
-const SYMBOLS=[
-"BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","XRPUSDT",
-"DOGEUSDT","ADAUSDT","AVAXUSDT","LINKUSDT","LTCUSDT",
-"DOTUSDT","TRXUSDT","ATOMUSDT","NEARUSDT","UNIUSDT",
-"ETCUSDT","FILUSDT","APTUSDT","ARBUSDT","OPUSDT",
-"INJUSDT","SUIUSDT","SEIUSDT","AAVEUSDT","ALGOUSDT",
-"XLMUSDT","BCHUSDT","ICPUSDT","HBARUSDT","VETUSDT",
-"GRTUSDT","SANDUSDT","MANAUSDT","CRVUSDT","MKRUSDT",
-"RUNEUSDT","FETUSDT","EGLDUSDT","AXSUSDT","THETAUSDT"
-];
+/* ===== Live prices: Binance WebSocket + REST fallback ===== */
+function setConn(on){$("#dot").className="dot"+(on?" on":"");$("#conn").textContent=on?"مباشر · Binance":"غير متصل"}
+function onTick(sym,p,o){if(!SYMS.has(sym))return;prices[sym]=p;if(o)chg[sym]=(p-o)/o*100}
+function connectWS(){
+  let ws;try{ws=new WebSocket("wss://stream.binance.com:9443/ws/!miniTicker@arr")}catch(e){return poll()}
+  ws.onopen=()=>setConn(true);
+  ws.onmessage=e=>{JSON.parse(e.data).forEach(t=>onTick(t.s,+t.c,+t.o));tick()};
+  ws.onclose=()=>{setConn(false);setTimeout(connectWS,3000)};
+  ws.onerror=()=>ws.close();
+}
+async function poll(){
+  try{const r=await fetch("https://api.binance.com/api/v3/ticker/price");(await r.json()).forEach(t=>onTick(t.symbol,+t.price));setConn(true);tick()}catch(e){setConn(false)}
+}
+setInterval(()=>{if(!Object.keys(prices).length)poll()},5000);
 
-const API="https://api.binance.com/api/v3/klines";
 
-const HIGHER={
-"1m":"5m","3m":"15m","5m":"15m","15m":"1h",
-"30m":"4h","1h":"4h","4h":"1d","1d":"1w"
-};
-
-const MINUTES={
-"1m":1,"3m":3,"5m":5,"15m":15,
-"30m":30,"1h":60,"4h":240,"1d":1440
-};
-
-const FEE=0.0005;
-const SLIPPAGE=0.0002;
-const START_BALANCE=10000;
-
-let account={
-balance:START_BALANCE,
-open:[],
-closed:[],
-usedSignals:[],
-running:false,
-peak:START_BALANCE,
-maxDD:0,
-day:"",
-dayEquity:START_BALANCE
-};
-
-let market={};
-let chartData=[];
-let scanning=false;
-let scanTimer=null;
-let scanVersion=0;
-let chartVersion=0;
-
-function fmt(n){
-if(!Number.isFinite(n))return "--";
-if(Math.abs(n)>=1000)return n.toLocaleString("en-US",{maximumFractionDigits:2,minimumFractionDigits:2});
-if(Math.abs(n)>=1)return n.toFixed(4);
-return n.toFixed(6);
+/* ===== Signals ===== */
+function addSignal(s){
+  if(signals.some(x=>x.sym===s.sym&&x.status==="open"))return;
+  const sig={id:Date.now()+Math.random(),t:Date.now(),status:"open",...s};
+  signals.unshift(sig);signals=signals.slice(0,300);
+  if(cfg.auto&&!s.demo)openPaper(sig);
+  sv("sg",signals);notify(sig);render();
+}
+function notify(s){
+  const name=s.sym.replace("USDT","");
+  const txt=`${s.side==="BUY"?"شراء":"بيع"} ${name} @ ${fmt(s.entry)} | الهدف ${fmt(s.tp)} | الوقف ${fmt(s.sl)}`;
+  try{if("Notification" in window&&Notification.permission==="granted")new Notification("إشارة جديدة",{body:txt})}catch(e){}
+  try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();o.stop(a.currentTime+.15)}catch(e){}
+}
+function pnlPct(s,p){return (s.side==="BUY"?p-s.entry:s.entry-p)/s.entry*100}
+function checkSignals(){
+  let ch=false;
+  signals.forEach(s=>{
+    if(s.status!=="open")return;const p=prices[s.sym];if(!p)return;
+    const buy=s.side==="BUY",hit=v=>buy?p>=v:p<=v,risk=Math.abs(s.entry-(s.sl0||s.sl));
+    s.stage=s.stage||0;s.mfe=Math.max(s.mfe||0,buy?p-s.entry:s.entry-p);
+    if(buy?p<=s.sl:p>=s.sl){finish(s,s.stage>0?"win":"loss",s.sl);ch=true;return}
+    if(s.stage===0&&hit(s.t1)){realize(s,s.t1,.4);s.stage=1;s.sl=s.entry*(buy?1.0008:.9992);ch=true}
+    if(s.stage===1&&hit(s.t2)){realize(s,s.t2,.35);s.stage=2;ch=true}
+    if(s.stage===2&&hit(s.t3)){finish(s,"win",s.t3);ch=true;return}
+    if(s.stage===0&&Date.now()-s.t>20*60e3&&s.mfe<.5*risk){finish(s,"expired",p);ch=true}
+  });
+  if(ch){sv("sg",signals);sv("ac",acct)}
 }
 
-function money(n){return Number(n).toFixed(2)}
-function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
-function sum(a){return a.reduce((x,y)=>x+y,0)}
-
-function log(s){
-let d=document.createElement("div");
-d.textContent="["+new Date().toLocaleTimeString("en-US")+"] "+s;
-$("log").prepend(d);
-while($("log").children.length>150)$("log").lastChild.remove();
+/* ===== Render ===== */
+function sigCard(s){
+  const p=prices[s.sym],live=s.status==="open"&&p?pnlPct(s,p):null,name=s.sym.replace("USDT","");
+  const res=s.status==="win"?'<span class="badge buy">تحقق الهدف ✓</span>':s.status==="loss"?'<span class="badge sell">ضرب الوقف ✕</span>':s.status==="expired"?'<span class="tag">أُغلقت (بلا تقدم)</span>':'<span class="tag">مفتوحة</span>';
+  return `<div class="card"><div class="row"><div><b style="font-size:16px">${name}/USDT</b> ${s.demo?'<span class="tag">تجريبية</span>':""}<div class="mut sm">${when(s.t)}</div></div>
+  <span class="badge ${s.side==="BUY"?"buy":"sell"}">${s.side==="BUY"?"شراء ▲":"بيع ▼"}</span></div>
+  <div class="grid"><div><small>الدخول</small>${fmt(s.entry)}</div><div><small>وقف الخسارة</small><span class="dn">${fmt(s.sl)}</span></div><div><small>النقاط</small>${s.score||"—"}</div>
+  <div><small>الهدف 1 (40%)</small><span class="up">${fmt(s.t1||s.tp)}</span></div><div><small>الهدف 2 (35%)</small><span class="up">${fmt(s.t2)}</span></div><div><small>الهدف 3 (25%)</small><span class="up">${fmt(s.t3)}</span></div></div>
+  <div class="row" style="margin-top:10px">${res}<span class="sm ${live==null?"mut":live>=0?"up":"dn"}">${live!=null?"الربح الحالي: "+live.toFixed(2)+"%":s.exit?"الإغلاق: "+fmt(s.exit):""}</span></div>
+  ${s.note?`<div class="mut sm" style="margin-top:6px">${s.note}</div>`:""}</div>`;
 }
-
-function settings(){
-let s={
-tf:$("tf").value,
-mode:$("mode").value,
-risk:Number($("risk").value),
-leverage:Number($("leverage").value),
-maxPositions:Number($("maxPositions").value),
-stop:Number($("stopATR").value),
-rr:Number($("rr").value),
-dailyLoss:Number($("dailyLoss").value)
-};
-if(
-s.risk<=0||s.risk>5||
-s.leverage<1||
-!Number.isInteger(s.maxPositions)||
-s.maxPositions<1||s.maxPositions>10||
-s.stop<=0||s.rr<=0||
-s.dailyLoss<=0||
-Object.values(s).some(v=>typeof v==="number"&&!Number.isFinite(v))
-)throw Error("إعدادات المخاطرة غير صحيحة");
-return s;
+function render(){
+  const list=signals.filter(s=>filt==="all"||(filt==="open"&&s.status==="open")||s.status===filt);
+  $("#sigs").innerHTML=list.length?list.map(sigCard).join(""):`<div class="empty">📡<br>لا توجد إشارات حالياً<br>سيتم إشعارك فور توفر صفقة</div>`;
+  renderPaper();
 }
-
-function persist(){
-localStorage.setItem("AFP_V4_ACCOUNT",JSON.stringify(account));
+function renderMkt(){
+  const q=$("#q").value.trim().toUpperCase();
+  $("#mkt").innerHTML=COINS.filter(c=>c.includes(q)).map(c=>{const s=c+"USDT",ch=chg[s];
+    return `<div class="coin"><b>${c}<span class="mut sm">/USDT</span></b><span>${fmt(prices[s])} <span class="sm ${ch>=0?"up":"dn"}">${ch!=null?(ch>=0?"+":"")+ch.toFixed(2)+"%":""}</span></span></div>`}).join("");
 }
-
-function restore(){
-try{
-let a=JSON.parse(localStorage.getItem("AFP_V4_ACCOUNT")||"null");
-if(a&&Array.isArray(a.open)&&Array.isArray(a.closed)){
-account={...account,...a,running:false};
+function renderPaper(){
+  const t=acct.trades,w=t.filter(x=>x.pnl>0).length,tot=acct.bal-cfg.cap,open=signals.filter(s=>s.status==="open"&&s.paper);
+  $("#pst").innerHTML=`<div class="card"><span class="mut sm">الرصيد</span><b>$${acct.bal.toFixed(2)}</b></div>
+  <div class="card"><span class="mut sm">صافي الربح</span><b class="${tot>=0?"up":"dn"}">${tot>=0?"+":""}${tot.toFixed(2)}$</b></div>
+  <div class="card"><span class="mut sm">نسبة النجاح</span><b>${t.length?(w/t.length*100).toFixed(0):0}%</b></div>
+  <div class="card"><span class="mut sm">عدد الصفقات</span><b>${t.length}</b></div>`;
+  const rows=open.map(s=>`<div class="coin"><span><b>${s.sym.replace("USDT","")}</b> <span class="badge ${s.side==="BUY"?"buy":"sell"}">${s.side==="BUY"?"شراء":"بيع"}</span></span><span class="mut sm">مفتوحة · $${s.paper.notional.toFixed(0)}</span></div>`).join("")
+   +t.slice(0,30).map(x=>`<div class="coin"><span><b>${x.sym.replace("USDT","")}</b> <span class="mut sm">${when(x.t)}</span></span><b class="${x.pnl>=0?"up":"dn"}">${x.pnl>=0?"+":""}${x.pnl.toFixed(2)}$</b></div>`).join("");
+  $("#pos").innerHTML=`<div class="card" style="padding:4px 10px">${rows||'<div class="empty">لا توجد صفقات بعد</div>'}</div>`;
 }
-let s=JSON.parse(localStorage.getItem("AFP_V4_SETTINGS")||"null");
-if(s){
-for(let k of Object.keys(s)){
-let el=$("s_"+k);
-if(el)el.value=s[k];
-}
-}
-}catch(e){console.warn(e)}
-}
-
-function saveSettings(){
-try{
-let s=settings();
-localStorage.setItem("AFP_V4_SETTINGS",JSON.stringify(s));
-log("Settings saved");
-}catch(e){alert(e.message)}
-}
-
-function equity(){
-return account.balance+sum(account.open.map(t=>floating(t)));
-}
-
-function floating(t){
-let sign=t.type==="LONG"?1:-1;
-return sign*(t.current-t.entry)*t.qty;
-}
-
-function utcDay(){
-return new Date().toISOString().slice(0,10);
-}
-
-function dailyBlocked(s){
-let today=utcDay();
-if(account.day!==today){
-account.day=today;
-account.dayEquity=equity();
-persist();
-}
-return equity()<=account.dayEquity*(1-s.dailyLoss/100);
-}
-
-async function fetchCandles(symbol,tf,limit=300){
-let controller=new AbortController();
-let timer=setTimeout(()=>controller.abort(),15000);
-try{
-let url=API+"?symbol="+encodeURIComponent(symbol)+
-"&interval="+encodeURIComponent(tf)+"&limit="+limit;
-let r=await fetch(url,{signal:controller.signal});
-if(!r.ok)throw Error("HTTP "+r.status);
-let raw=await r.json();
-if(!Array.isArray(raw))throw Error("Invalid response");
-let now=Date.now();
-return raw.map(x=>({
-time:+x[0],open:+x[1],high:+x[2],low:+x[3],
-close:+x[4],volume:+x[5],closeTime:+x[6]
-})).filter(x=>x.closeTime<now);
-}finally{clearTimeout(timer)}
-}
-
-function ema(values,n){
-let alpha=2/(n+1),p=values[0];
-return values.map(v=>(p+=alpha*(v-p)));
-}
-
-function indicators(data,tf){
-if(data.length<110)return [];
-let m=MINUTES[tf];
-let base=m<=3?12:m<=15?18:m<=60?24:34;
-let erLen=m<=3?10:m<=15?14:m<=60?20:28;
-let atrLen=m<=3?10:m<=15?14:m<=60?18:21;
-
-let closes=data.map(c=>c.close);
-let kama=closes[0],vidya=closes[0],atr=0;
-let upper=0,lower=0,dir=1,st=closes[0];
-let atrs=[],out=[];
-
-for(let i=0;i<data.length;i++){
-let c=data[i],prev=data[Math.max(0,i-1)];
-
-let tr=Math.max(
-c.high-c.low,
-Math.abs(c.high-prev.close),
-Math.abs(c.low-prev.close)
-);
-
-atr=i===0?tr:(atr*(atrLen-1)+tr)/atrLen;
-atrs.push(atr);
-
-let movement=0,noise=0;
-if(i>=erLen){
-movement=Math.abs(closes[i]-closes[i-erLen]);
-for(let j=i-erLen+1;j<=i;j++)
-noise+=Math.abs(closes[j]-closes[j-1]);
-}
-let er=noise?movement/noise:0;
-
-let sc=Math.pow(er*(2/3-2/31)+2/31,2);
-kama+=sc*(c.close-kama);
-
-let positive=0,negative=0;
-for(let j=Math.max(1,i-base+1);j<=i;j++){
-let change=closes[j]-closes[j-1];
-positive+=Math.max(0,change);
-negative+=Math.max(0,-change);
-}
-let total=positive+negative;
-let cmo=total?Math.abs((positive-negative)/total):0;
-vidya+=(2/(base+1))*cmo*(c.close-vidya);
-
-let factor=clamp(3.5-er*1.5,1.5,3.5);
-let mid=(c.high+c.low)/2;
-let bu=mid+factor*atr,bl=mid-factor*atr;
-
-if(i===0){
-upper=bu;lower=bl;st=upper;
-}else{
-let pu=upper,pl=lower;
-upper=bu<pu||prev.close>pu?bu:pu;
-lower=bl>pl||prev.close<pl?bl:pl;
-
-if(dir===1&&c.close>upper)dir=-1;
-else if(dir===-1&&c.close<lower)dir=1;
-
-st=dir===-1?lower:upper;
-}
-
-let window=atrs.slice(Math.max(0,i-99),i+1);
-let rank=window.filter(v=>v<=atr).length/window.length*100;
-
-out.push({
-...c,kama,vidya,atr,er,rank,st,dir,
-ready:i>=100
-});
-}
-return out;
-}
-
-// The HTF bias is built only from completed HTF candles.
-function biasAt(htf,candleCloseTime){
-let eligible=htf.filter(c=>c.closeTime<=candleCloseTime);
-if(eligible.length<55)return {bull:false,bear:false};
-let closes=eligible.map(c=>c.close);
-let e=ema(closes,50);
-let i=closes.length-1;
-return {
-bull:closes[i]>e[i],
-bear:closes[i]<e[i]
-};
-}
-
-function signal(a,bias,mode){
-let longScore=0,shortScore=0;
-
-if(a.close>a.kama)longScore+=20;
-if(a.close<a.kama)shortScore+=20;
-
-if(a.vidya>a.kama)longScore+=20;
-if(a.vidya<a.kama)shortScore+=20;
-
-if(a.dir===-1)longScore+=20;
-if(a.dir===1)shortScore+=20;
-
-if(a.er>0.25){longScore+=15;shortScore+=15}
-if(a.rank<=85){longScore+=10;shortScore+=10}
-if(bias.bull)longScore+=15;
-if(bias.bear)shortScore+=15;
-
-let threshold=mode==="Conservative"?85:
-mode==="Balanced"?70:55;
-
-let minER=mode==="Conservative"?0.35:
-mode==="Balanced"?0.25:0.15;
-
-let long=
-a.ready&&a.close>a.kama&&a.vidya>a.kama&&
-a.dir===-1&&bias.bull&&a.er>=minER&&
-longScore>=threshold;
-
-let short=
-a.ready&&a.close<a.kama&&a.vidya<a.kama&&
-a.dir===1&&bias.bear&&a.er>=minER&&
-shortScore>=threshold;
-
-return {
-type:long?"LONG":short?"SHORT":null,
-longScore,shortScore,
-confidence:long?longScore:short?shortScore:0
-};
-}
-
-function makeOpportunity(symbol,a,s,sig){
-if(!sig.type||a.atr<=0)return null;
-let direction=sig.type==="LONG"?1:-1;
-let risk=a.atr*s.stop;
-return {
-symbol,type:sig.type,confidence:sig.confidence,
-entry:a.close,sl:a.close-direction*risk,
-tp:a.close+direction*risk*s.rr,
-signalTime:a.closeTime
-};
-}
-
-function signalKey(o){
-return o.symbol+"_"+o.signalTime+"_"+o.type;
-}
-
-function availableMargin(){
-let used=sum(account.open.map(t=>t.margin));
-return Math.max(0,equity()-used);
-}
-
-function openPaper(o,s){
-if(!account.running)return;
-if(account.open.length>=s.maxPositions)return;
-if(account.open.some(t=>t.symbol===o.symbol))return;
-if(account.usedSignals.includes(signalKey(o)))return;
-if(dailyBlocked(s))return;
-
-let sign=o.type==="LONG"?1:-1;
-let entry=o.entry*(1+sign*SLIPPAGE);
-let distance=Math.abs(entry-o.sl);
-if(distance<=0)return;
-
-let budget=equity()*s.risk/100;
-let qty=budget/distance;
-let maxQty=availableMargin()*s.leverage/entry;
-qty=Math.min(qty,maxQty);
-
-if(qty<=0)return;
-
-let notional=qty*entry;
-let margin=notional/s.leverage;
-let fee=notional*FEE;
-
-if(account.balance<fee)return;
-
-let trade={
-id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),
-symbol:o.symbol,type:o.type,
-entry,current:entry,sl:o.sl,tp:o.tp,
-qty,margin,fee,signalTime:o.signalTime,
-openedAt:Date.now(),lastProcessed:o.signalTime
-};
-
-account.balance-=fee;
-account.open.push(trade);
-account.usedSignals.push(signalKey(o));
-
-if(account.usedSignals.length>5000)
-account.usedSignals=account.usedSignals.slice(-4000);
-
-persist();
-log("OPEN "+o.type+" "+o.symbol+" @ "+fmt(entry));
-renderAccount();
-}
-
-function closePaper(t,price,reason){
-if(!account.open.some(p=>p.id===t.id))return;
-
-let sign=t.type==="LONG"?1:-1;
-let exit=price*(1-sign*SLIPPAGE);
-let gross=sign*(exit-t.entry)*t.qty;
-let fee=Math.abs(exit*t.qty)*FEE;
-let net=gross-fee-t.fee;
-
-account.balance+=gross-fee;
-
-account.closed.push({
-...t,exit,reason,net,
-closedAt:Date.now(),exitFee:fee
-});
-
-account.open=account.open.filter(p=>p.id!==t.id);
-persist();
-
-log("CLOSE "+t.symbol+" "+reason+" PNL "+money(net));
-renderAccount();
-}
-
-function processExits(symbol,data){
-let t=account.open.find(x=>x.symbol===symbol);
-if(!t)return;
-
-let newer=data.filter(c=>c.closeTime>t.lastProcessed);
-
-for(let c of newer){
-if(!account.open.some(x=>x.id===t.id))break;
-
-let long=t.type==="LONG";
-let slHit=long?c.low<=t.sl:c.high>=t.sl;
-let tpHit=long?c.high>=t.tp:c.low<=t.tp;
-
-// Conservative ordering when both are hit.
-if(slHit){closePaper(t,t.sl,"STOP LOSS");break}
-if(tpHit){closePaper(t,t.tp,"TAKE PROFIT");break}
-
-t.current=c.close;
-t.lastProcessed=c.closeTime;
-}
-
-persist();
-}
-
-function renderAccount(){
-let eq=equity();
-let pnl=eq-START_BALANCE;
-
-$("balance").textContent=money(account.balance)+" USDT";
-$("equity").textContent=money(eq)+" USDT";
-$("openCount").textContent=account.open.length;
-$("pnl").textContent=money(pnl)+" USDT";
-$("pnl").className="value "+(pnl>=0?"green":"red");
-
-let wins=account.closed.filter(t=>t.net>0).length;
-let total=account.closed.length;
-
-$("closedCount").textContent=total;
-$("liveWin").textContent=total?(wins/total*100).toFixed(1)+"%":"0%";
-
-account.peak=Math.max(account.peak,eq);
-let dd=account.peak>0?(account.peak-eq)/account.peak*100:0;
-account.maxDD=Math.max(account.maxDD,dd);
-$("liveDD").textContent=account.maxDD.toFixed(2)+"%";
-
-let fees=sum(account.open.map(t=>t.fee))+
-sum(account.closed.map(t=>t.fee+t.exitFee));
-$("fees").textContent=money(fees)+" USDT";
-
-$("openTrades").innerHTML=account.open.map(t=>{
-let p=floating(t);
-return `<tr>
-<td>${t.symbol}</td>
-<td class="${t.type==="LONG"?"green":"red"}">${t.type}</td>
-<td>${fmt(t.entry)}</td>
-<td>${fmt(t.current)}</td>
-<td class="green">${fmt(t.tp)}</td>
-<td class="red">${fmt(t.sl)}</td>
-<td>${money(t.entry*t.qty)}</td>
-<td class="${p>=0?"green":"red"}">${money(p)}</td>
-<td><button onclick="manualClose('${t.id}')">إغلاق</button></td>
-</tr>`;
-}).join("")||'<tr><td colspan="9">لا توجد صفقات</td></tr>';
-
-$("closedTrades").innerHTML=account.closed.slice(-50).reverse().map(t=>`
-<tr>
-<td>${new Date(t.closedAt).toLocaleString("ar")}</td>
-<td>${t.symbol}</td><td>${t.type}</td>
-<td>${fmt(t.entry)}</td><td>${fmt(t.exit)}</td>
-<td>${t.reason}</td>
-<td class="${t.net>=0?"green":"red"}">${money(t.net)}</td>
-</tr>`).join("")||'<tr><td colspan="7">لا يوجد سجل</td></tr>';
-}
-
-function manualClose(id){
-let t=account.open.find(x=>x.id===id);
-if(!t)return;
-if(confirm("إغلاق الصفقة التجريبية؟"))
-closePaper(t,t.current,"MANUAL");
-}
-
-function resetAccount(){
-if(!confirm("حذف الصفقات وإعادة الرصيد إلى 10000 USDT؟"))return;
-stopBot();
-account={
-balance:START_BALANCE,open:[],closed:[],
-usedSignals:[],running:false,
-peak:START_BALANCE,maxDD:0,
-day:"",dayEquity:START_BALANCE
-};
-persist();
-renderAccount();
-log("ACCOUNT RESET");
-}
-
-function startBot(){
-try{
-settings();
-account.running=true;
-persist();
-$("botStatus").textContent="يعمل";
-$("botStatus").className="green";
-log("PAPER BOT STARTED");
-scanMarket();
-if(scanTimer)clearInterval(scanTimer);
-scanTimer=setInterval(scanMarket,60000);
-}catch(e){alert(e.message)}
-}
-
-function stopBot(){
-account.running=false;
-persist();
-if(scanTimer)clearInterval(scanTimer);
-scanTimer=null;
-$("botStatus").textContent="متوقف";
-$("botStatus").className="red";
-log("PAPER BOT STOPPED");
-}
-
-async function scanOne(symbol,s){
-let data=await fetchCandles(symbol,s.tf,300);
-let higher=await fetchCandles(symbol,HIGHER[s.tf],160);
-let ind=indicators(data,s.tf);
-if(!ind.length)return null;
-
-let a=ind[ind.length-1];
-let previous=ind[ind.length-2];
-
-let bias=biasAt(higher,a.closeTime);
-let previousBias=biasAt(higher,previous.closeTime);
-
-let sig=signal(a,bias,s.mode);
-let oldSig=signal(previous,previousBias,s.mode);
-
-market[symbol]={price:a.close,sig};
-
-processExits(symbol,data);
-
-if(!sig.type)return null;
-
-let opportunity=makeOpportunity(symbol,a,s,sig);
-
-return {
-...opportunity,
-fresh:sig.type!==oldSig.type,
-bias
-};
-}
-
-async function scanMarket(){
-if(scanning)return;
-scanning=true;
-let version=++scanVersion;
-$("connection").textContent="🔍 جاري فحص العملات";
-
-try{
-let s=settings();
-let found=[];
-let count=0;
-
-for(let i=0;i<SYMBOLS.length;i+=4){
-let batch=SYMBOLS.slice(i,i+4);
-
-let result=await Promise.all(batch.map(async symbol=>{
-try{
-let op=await scanOne(symbol,s);
-count++;
-return op;
-}catch(e){
-log(symbol+" ERROR "+e.message);
-return null;
-}
-}));
-
-found.push(...result.filter(Boolean));
-
-$("scanned").textContent=count+" / 40";
-renderCoins();
-}
-
-found.sort((a,b)=>b.confidence-a.confidence);
-
-$("opportunities").innerHTML=found.map(o=>`
-<tr>
-<td>${o.symbol}</td>
-<td class="${o.type==="LONG"?"green":"red"}">${o.type}</td>
-<td>${o.confidence}/100</td>
-<td>${fmt(o.entry)}</td>
-<td class="green">${fmt(o.tp)}</td>
-<td class="red">${fmt(o.sl)}</td>
-</tr>`).join("")||'<tr><td colspan="6">لا توجد فرص حالياً</td></tr>';
-
-if(account.running){
-for(let o of found){
-if(o.fresh)openPaper(o,s);
-}
-}
-
-$("lastScan").textContent=new Date().toLocaleTimeString("ar");
-$("connection").textContent="🟢 اكتمل الفحص: "+count+"/40";
-log("SCAN COMPLETE | "+found.length+" setups");
-renderAccount();
-
-}catch(e){
-log("SCAN ERROR "+e.message);
-$("connection").textContent="🔴 خطأ في الفحص";
-}finally{
-scanning=false;
-}
-}
-
-function renderCoins(){
-$("coins").innerHTML=SYMBOLS.map(symbol=>{
-let m=market[symbol];
-let type=m?.sig?.type||"WAIT";
-let color=type==="LONG"?"green":type==="SHORT"?"red":"yellow";
-return `<div class="coin" onclick="selectCoin('${symbol}')">
-<strong>${symbol.replace("USDT","")}</strong>
-<div class="small">${m?fmt(m.price):"--"}</div>
-<div class="${color}">${type}</div>
-</div>`;
-}).join("");
-}
-
-function selectCoin(symbol){
-$("chartSymbol").value=symbol;
-loadChart();
-}
-
-async function loadChart(){
-let version=++chartVersion;
-try{
-let symbol=$("chartSymbol").value;
-let data=await fetchCandles(symbol,$("tf").value,180);
-if(version!==chartVersion)return;
-
-chartData=indicators(data,$("tf").value);
-if(!chartData.length)return;
-
-let a=chartData.at(-1);
-$("chartPrice").textContent=fmt(a.close);
-$("chartKama").textContent=fmt(a.kama);
-$("chartVidya").textContent=fmt(a.vidya);
-$("chartER").textContent=a.er.toFixed(3);
-$("chartTrend").textContent=a.dir===-1?"صاعد":"هابط";
-
-drawChart();
-}catch(e){log("CHART ERROR "+e.message)}
-}
-
-function drawChart(){
-let canvas=$("chart"),r=canvas.getBoundingClientRect();
-if(!chartData.length||!r.width)return;
-
-let dpr=devicePixelRatio||1;
-canvas.width=r.width*dpr;
-canvas.height=r.height*dpr;
-let ctx=canvas.getContext("2d");
-ctx.setTransform(dpr,0,0,dpr,0,0);
-
-let w=r.width,h=r.height;
-ctx.fillStyle="#0b1322";
-ctx.fillRect(0,0,w,h);
-
-let data=chartData.slice(-75);
-let left=10,right=78,top=20,bottom=20;
-let pw=w-left-right,ph=h-top-bottom;
-
-let values=data.flatMap(c=>[c.high,c.low,c.kama,c.vidya,c.st]);
-let min=Math.min(...values),max=Math.max(...values);
-let pad=(max-min)*0.07||1;
-min-=pad;max+=pad;
-
-let y=p=>top+(max-p)/(max-min)*ph;
-let x=i=>left+(i+0.5)*pw/data.length;
-
-ctx.font="11px Arial";
-ctx.strokeStyle="#26344b";
-ctx.fillStyle="#93a5bf";
-
-for(let i=0;i<=5;i++){
-let yy=top+i*ph/5;
-ctx.beginPath();
-ctx.moveTo(left,yy);
-ctx.lineTo(w-right,yy);
-ctx.stroke();
-ctx.fillText(fmt(max-i*(max-min)/5),w-right+4,yy);
-}
-
-let cw=Math.max(2,pw/data.length*.6);
-
-data.forEach((c,i)=>{
-let color=c.close>=c.open?"#00d49a":"#ff536b";
-ctx.strokeStyle=color;ctx.fillStyle=color;
-ctx.beginPath();
-ctx.moveTo(x(i),y(c.high));
-ctx.lineTo(x(i),y(c.low));
-ctx.stroke();
-let a=y(Math.max(c.open,c.close));
-let b=y(Math.min(c.open,c.close));
-ctx.fillRect(x(i)-cw/2,a,cw,Math.max(1,b-a));
-});
-
-function line(key,color){
-ctx.beginPath();
-ctx.strokeStyle=color;
-ctx.lineWidth=1.5;
-data.forEach((c,i)=>{
-if(!i)ctx.moveTo(x(i),y(c[key]));
-else ctx.lineTo(x(i),y(c[key]));
-});
-ctx.stroke();
-}
-
-line("kama","#ffb347");
-line("vidya","#00d5ff");
-line("st","#b87cff");
-
-// Show active position levels on the chart.
-let symbol=$("chartSymbol").value;
-let trade=account.open.find(t=>t.symbol===symbol);
-if(trade){
-for(let [price,color] of [
-[trade.entry,"#398cff"],
-[trade.tp,"#00d49a"],
-[trade.sl,"#ff536b"]
-]){
-ctx.strokeStyle=color;
-ctx.setLineDash([5,4]);
-ctx.beginPath();
-ctx.moveTo(left,y(price));
-ctx.lineTo(w-right,y(price));
-ctx.stroke();
-ctx.setLineDash([]);
-}
-}
-}
-
-// ====================================
-// HISTORICAL BACKTEST
-// ====================================
-
-async function runBacktest(){
-$("backtestStatus").textContent="⏳ جارٍ تحميل البيانات وإجراء الاختبار...";
-
-try{
-let s=settings();
-let symbol=$("backtestSymbol").value;
-let bars=Number($("backtestBars").value);
-let initial=Number($("backtestBalance").value);
-
-if(!Number.isFinite(initial)||initial<100)
-throw Error("الرصيد الابتدائي غير صالح");
-
-let [data,htf]=await Promise.all([
-fetchCandles(symbol,s.tf,bars),
-fetchCandles(symbol,HIGHER[s.tf],1000)
-]);
-
-let ind=indicators(data,s.tf);
-if(ind.length<150)throw Error("بيانات غير كافية");
-
-let balance=initial;
-let peak=initial,maxDD=0;
-let results=[];
-let position=null;
-let previousType=null;
-
-for(let i=100;i<ind.length;i++){
-let a=ind[i];
-
-if(position){
-// Entry is simulated at the next candle open.
-// SL has priority when both TP and SL occur.
-let long=position.type==="LONG";
-let slHit=long?a.low<=position.sl:a.high>=position.sl;
-let tpHit=long?a.high>=position.tp:a.low<=position.tp;
-
-if(slHit||tpHit){
-let rawExit=slHit?position.sl:position.tp;
-let sign=long?1:-1;
-let exit=rawExit*(1-sign*SLIPPAGE);
-
-let gross=sign*(exit-position.entry)*position.qty;
-let exitFee=exit*position.qty*FEE;
-let net=gross-exitFee-position.entryFee;
-
-balance+=gross-exitFee;
-
-results.push({
-...position,exit,net,
-reason:slHit?"SL":"TP",
-time:a.time
-});
-
-position=null;
-}
-}
-
-peak=Math.max(peak,balance);
-maxDD=Math.max(maxDD,(peak-balance)/peak*100);
-
-if(position)continue;
-
-// Do not open on the last candle because there is no next open.
-if(i>=ind.length-1)break;
-
-let bias=biasAt(htf,a.closeTime);
-let sig=signal(a,bias,s.mode);
-
-let fresh=sig.type&&sig.type!==previousType;
-previousType=sig.type;
-
-if(!fresh)continue;
-
-let o=makeOpportunity(symbol,a,s,sig);
-if(!o)continue;
-
-let next=ind[i+1];
-let sign=o.type==="LONG"?1:-1;
-
-// Simulated execution at next candle opening.
-let entry=next.open*(1+sign*SLIPPAGE);
-let distance=Math.abs(entry-o.sl);
-if(distance<=0)continue;
-
-let riskBudget=balance*s.risk/100;
-let qty=Math.min(
-riskBudget/distance,
-balance*s.leverage/entry
-);
-
-if(qty<=0)continue;
-
-let entryFee=entry*qty*FEE;
-if(entryFee>=balance)continue;
-
-balance-=entryFee;
-
-position={
-type:o.type,entry,
-tp:o.tp,sl:o.sl,qty,
-entryFee
-};
-
-// Process the next candle in the following iteration.
-// The last-bar open position is excluded from closed-trade statistics.
-}
-
-let wins=results.filter(t=>t.net>0);
-let profits=sum(results.filter(t=>t.net>0).map(t=>t.net));
-let losses=Math.abs(sum(results.filter(t=>t.net<0).map(t=>t.net)));
-let net=balance-initial;
-
-$("btTrades").textContent=results.length;
-$("btWins").textContent=wins.length;
-$("btWin").textContent=results.length?
-(wins.length/results.length*100).toFixed(1)+"%":"0%";
-$("btProfit").textContent=money(net)+" USDT";
-$("btProfit").className="value "+(net>=0?"green":"red");
-$("btPF").textContent=losses>0?(profits/losses).toFixed(2):profits>0?"∞":"--";
-$("btDD").textContent=maxDD.toFixed(2)+"%";
-$("btBalance").textContent=money(balance)+" USDT";
-$("btAverage").textContent=results.length?
-money(sum(results.map(t=>t.net))/results.length)+" USDT":"--";
-
-$("backtestHistory").innerHTML=results.slice(-100).reverse().map(t=>`
-<tr>
-<td>${new Date(t.time).toLocaleString("ar")}</td>
-<td class="${t.type==="LONG"?"green":"red"}">${t.type}</td>
-<td>${fmt(t.entry)}</td>
-<td>${fmt(t.tp)}</td>
-<td>${fmt(t.sl)}</td>
-<td>${fmt(t.exit)}</td>
-<td>${t.reason}</td>
-<td class="${t.net>=0?"green":"red"}">${money(t.net)}</td>
-</tr>`).join("")||'<tr><td colspan="8">لا توجد صفقات مغلقة</td></tr>';
-
-$("backtestStatus").textContent=
-"✅ اكتمل الاختبار على "+ind.length+" شمعة مغلقة. النتائج تقريبية وليست محاكاة تنفيذ دقيقة.";
-
-log("BACKTEST "+symbol+" | "+results.length+" trades");
-
-}catch(e){
-$("backtestStatus").textContent="🔴 "+e.message;
-log("BACKTEST ERROR "+e.message);
-}
-}
-
-function init(){
-restore();
-
-for(let symbol of SYMBOLS){
-for(let id of ["chartSymbol","backtestSymbol"]){
-let option=document.createElement("option");
-option.value=symbol;
-option.textContent=symbol;
-$(id).appendChild(option);
-}
-}
-
-$("chartSymbol").value="BTCUSDT";
-$("backtestSymbol").value="BTCUSDT";
-
-renderCoins();
-renderAccount();
-
-$("tf").addEventListener("change",loadChart);
-$("chartSymbol").addEventListener("change",loadChart);
-window.addEventListener("resize",drawChart);
-
-log("ADAPTIVE FUTURES PRO v4 READY");
-log("PAPER TRADING ONLY");
-
-// Initial data loading.
-loadChart();
-scanMarket();
-
-// Maintain prices and virtual stops while the page is open.
-// Opening new positions requires the bot to be enabled.
-scanTimer=setInterval(()=>{
-if(!document.hidden)scanMarket();
-},60000);
-}
-
-init();
+let last=0;
+function tick(){const n=Date.now();if(n-last<1000)return;last=n;checkSignals();render();renderMkt()}
+
+/* ===== UI ===== */
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("nav button,.tab").forEach(x=>x.classList.remove("a"));b.classList.add("a");$("#t-"+b.dataset.t).classList.add("a")};
+$("#sf").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#sf button").forEach(x=>x.classList.remove("a"));b.classList.add("a");filt=b.dataset.f;render()};
+$("#q").oninput=renderMkt;
+$("#notif").onclick=async()=>{try{const r=await Notification.requestPermission();$("#notif").textContent=r==="granted"?"الإشعارات مفعّلة ✓":"تم رفض الإذن"}catch(e){$("#notif").textContent="غير مدعوم في هذا المتصفح"}};
+$("#cap").value=cfg.cap;$("#risk").value=cfg.risk||.5;$("#auto").value=cfg.auto;
+$("#save").onclick=()=>{cfg={cap:+$("#cap").value||10000,risk:Math.min(.5,Math.max(.25,+$("#risk").value||.5)),auto:+$("#auto").value};sv("cfg",cfg);render()};
+$("#reset").onclick=()=>{if(!confirm("تصفير الحساب والإشارات؟"))return;signals=[];acct={bal:cfg.cap,trades:[]};sv("sg",signals);sv("ac",acct);render()};
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();renderMkt();connectWS();
 </script>
+<script src="engine.js"></script>
 </body>
-                         </html>
+</html>
